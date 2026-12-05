@@ -1,0 +1,11 @@
+[
+  {
+    "version": "1.0.0",
+    "date": "2026-12-04",
+    "changes": [
+      "First release of Release Board",
+      "Health check at /health",
+      "Version info at /api/version"
+    ]
+  }
+]

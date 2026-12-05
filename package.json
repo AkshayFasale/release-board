@@ -1,0 +1,14 @@
+{
+  "name": "release-board",
+  "version": "1.0.0",
+  "description": "A small website that shows which version is deployed. Built to practise CI/CD with GitHub, Jenkins, Docker and Azure.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
