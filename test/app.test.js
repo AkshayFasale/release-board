@@ -60,6 +60,14 @@ test('POST is rejected', async () => {
   assert.strictEqual(res.status, 405);
 });
 
+test('config falls back to safe defaults when nothing is set', () => {
+  const config = getConfig({});
+  assert.strictEqual(config.port, 3000);
+  assert.strictEqual(config.environment, 'local');
+  assert.strictEqual(config.buildNumber, 'dev');
+  assert.strictEqual(config.gitCommit, 'unknown');
+});
+
 test('HTML is escaped', () => {
   assert.strictEqual(escapeHtml('<b>"x"</b>'), '&lt;b&gt;&quot;x&quot;&lt;/b&gt;');
 });
