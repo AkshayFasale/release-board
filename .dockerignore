@@ -7,3 +7,9 @@ Dockerfile
 .dockerignore
 README.md
 *.md
+reports
+.npm-cache
+Jenkinsfile
+eslint.config.js
+.scannerwork
+sonar-project.properties
