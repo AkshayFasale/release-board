@@ -20,6 +20,7 @@ pipeline {
         // Scanner tool versions. In a real company you pin exact versions, then update them on purpose.
         GITLEAKS_IMAGE   = 'zricethezav/gitleaks:latest'
         TRIVY_IMAGE      = 'aquasec/trivy:latest'
+        SEMGREP_IMAGE    = 'semgrep/semgrep:latest'
     }
 
     stages {
@@ -70,7 +71,24 @@ pipeline {
             }
         }
 
-        // 4. SAST: SonarQube reads the code (and the coverage report) for bugs and security flaws.
+        // 4a. SAST (pattern rules): Semgrep's open rules catch dangerous calls that
+        // SonarQube Community misses, e.g. user input reaching child_process.exec (command injection).
+        // Read-only mount, report only to the console; --error fails the build on any finding.
+        stage('SAST (Semgrep)') {
+            steps {
+                sh '''
+                    docker run --rm \
+                      -v "$WORKSPACE:/src:ro" \
+                      $SEMGREP_IMAGE semgrep scan \
+                      --config p/javascript --config p/nodejs \
+                      --exclude .npm-cache --exclude node_modules \
+                      --exclude reports --exclude .scannerwork \
+                      --metrics=off --error /src
+                '''
+            }
+        }
+
+        // 4b. SAST (quality): SonarQube reads the code (and the coverage report) for bugs and code smells.
         stage('SAST (SonarQube)') {
             steps {
                 withSonarQubeEnv('sonarqube') {
