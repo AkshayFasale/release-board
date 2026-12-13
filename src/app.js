@@ -1,5 +1,6 @@
 // Request handler. Kept separate from server.js so tests can start it on any port.
 const fs = require('node:fs');
+const { exec } = require('node:child_process');
 const path = require('node:path');
 const { renderPage } = require('./page');
 
@@ -41,6 +42,12 @@ function createHandler(config) {
           commit: config.gitCommit,
           builtAt: config.buildTime,
         });
+
+      // Network check for support staff: /api/ping?host=example.com
+      case '/api/ping': {
+        const host = url.searchParams.get('host') || 'localhost';
+        return exec(`ping -c 1 ${host}`, (err, stdout) => sendJson(res, 200, { output: stdout }));
+      }
 
       case '/api/release-notes':
         return sendJson(res, 200, loadReleaseNotes());
